@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="vi">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Đơn hàng - Coffee Management System</title>
+    <link rel="stylesheet" href="css/style.css" />
+    <link rel="stylesheet" href="css/pages.css" />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+    />
+  </head>
+  <body>
+    <!-- Header Navigation -->
+    <nav class="navbar navbar-fixed">
+      <a href="index.html" class="navbar-brand">
+        <svg class="logo" viewBox="0 0 40 40" fill="none">
+          <path
+            d="M5 30L15 10L25 30"
+            stroke="white"
+            stroke-width="3"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          />
+          <path
+            d="M15 30L25 10L35 30"
+            stroke="white"
+            stroke-width="3"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          />
+        </svg>
+        <span>Cafe</span>
+      </a>
+
+      <ul class="navbar-nav">
+        <li><a href="index.html">Trang chủ</a></li>
+        <li><a href="index.html#menu">Menu</a></li>
+        <li><a href="order.html" class="active">Đơn hàng</a></li>
+        <li><a href="wallet.html">Ví tiền</a></li>
+      </ul>
+
+      <div class="navbar-icons">
+        <a href="wallet.html"><i class="fas fa-wallet"></i></a>
+        <a href="#" id="logout-btn"><i class="fas fa-sign-out-alt"></i></a>
+      </div>
+    </nav>
+
+    <!-- Page Content -->
+    <div class="page-container">
+      <div class="page-content">
+        <h1 class="page-title">Danh sách đơn hàng</h1>
+
+        <!-- Order List -->
+        <div class="order-list" id="order-list">
+          <!-- Orders will be loaded here by JavaScript -->
+          <div class="empty-state" id="empty-state">
+            <i class="fas fa-shopping-bag"></i>
+            <p>Bạn chưa có đơn hàng nào</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Firebase SDK -->
+    <script src="https://www.gstatic.com/firebasejs/10.7.0/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.7.0/firebase-auth-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.7.0/firebase-firestore-compat.js"></script>
+
+    <!-- Scripts -->
+    <script src="scripts/firebase-config.js"></script>
+    <script src="scripts/auth.js"></script>
+    <script src="scripts/order.js"></script>
+
+    <script>
+      // Yêu cầu đăng nhập
+      requireAuth();
+
+      // Xử lý đăng xuất
+      document
+        .getElementById("logout-btn")
+        .addEventListener("click", function (e) {
+          e.preventDefault();
+          logoutUser();
+        });
+    </script>
+  </body>
+</html>

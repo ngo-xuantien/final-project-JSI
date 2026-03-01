@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="vi">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Đăng nhập - Coffee Management System</title>
+    <link rel="stylesheet" href="css/style.css" />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+    />
+  </head>
+  <body>
+    <div class="auth-page">
+      <div class="auth-container">
+        <div class="auth-header">
+          <h1>Coffee Management System</h1>
+          <h2>Đăng nhập</h2>
+        </div>
+
+        <form class="auth-form" action="#" method="POST">
+          <div class="form-group">
+            <i class="fas fa-envelope icon"></i>
+            <input type="email" name="email" placeholder="Email" required />
+          </div>
+
+          <div class="form-group">
+            <i class="fas fa-lock icon"></i>
+            <input
+              type="password"
+              name="password"
+              placeholder="Password"
+              required
+            />
+          </div>
+
+          <button type="submit" class="btn-primary">Đăng nhập</button>
+        </form>
+
+        <div class="auth-footer">
+          <p>Chưa có tài khoản? <a href="register.html">Đăng ký</a></p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Firebase SDK -->
+    <script src="https://www.gstatic.com/firebasejs/10.7.0/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.7.0/firebase-auth-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.7.0/firebase-firestore-compat.js"></script>
+
+    <!-- Firebase Configuration -->
+    <script src="scripts/firebase-config.js"></script>
+    <script src="scripts/auth.js"></script>
+
+    <script>
+      document
+        .querySelector(".auth-form")
+        .addEventListener("submit", function (e) {
+          e.preventDefault();
+          const email = document.querySelector('input[name="email"]').value;
+          const password = document.querySelector(
+            'input[name="password"]',
+          ).value;
+          loginUser(email, password);
+        });
+    </script>
+  </body>
+</html>

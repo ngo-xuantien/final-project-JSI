@@ -1,0 +1,323 @@
+<!doctype html>
+<html lang="vi">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Cafe - Coffee Management System</title>
+    <meta
+      name="description"
+      content="Bắt đầu ngày với một tách đen đá không đường - Hệ thống quản lý cà phê chuyên nghiệp"
+    />
+    <link rel="stylesheet" href="css/style.css" />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+    />
+  </head>
+  <body>
+    <!-- Header Navigation -->
+    <nav class="navbar">
+      <a href="index.html" class="navbar-brand">
+        <svg class="logo" viewBox="0 0 40 40" fill="none">
+          <path
+            d="M5 30L15 10L25 30"
+            stroke="white"
+            stroke-width="3"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          />
+          <path
+            d="M15 30L25 10L35 30"
+            stroke="white"
+            stroke-width="3"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          />
+        </svg>
+        <span>Cafe</span>
+      </a>
+
+      <ul class="navbar-nav">
+        <li><a href="index.html">Trang chủ</a></li>
+        <li><a href="#menu">Menu</a></li>
+        <li>
+          <a href="order.html" id="nav-order" style="display: none">Đơn hàng</a>
+        </li>
+        <li>
+          <a href="wallet.html" id="nav-wallet" style="display: none"
+            >Ví tiền</a
+          >
+        </li>
+        <li>
+          <a href="admin.html" id="nav-admin" style="display: none">Admin</a>
+        </li>
+      </ul>
+
+      <div class="navbar-icons">
+        <a href="#cart"><i class="fas fa-shopping-cart"></i></a>
+        <!-- Hiển thị khi chưa đăng nhập -->
+        <a href="login.html" id="login-link"><i class="fas fa-user"></i></a>
+        <!-- Hiển thị khi đã đăng nhập -->
+        <div id="user-menu" style="display: none; align-items: center">
+          <span id="user-name" style="color: white; margin-right: 10px"></span>
+          <a href="#" id="logout-btn" style="color: white"
+            ><i class="fas fa-sign-out-alt"></i
+          ></a>
+        </div>
+      </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero">
+      <div class="hero-content">
+        <h1>Bắt đầu ngày với một tách đen đá không đường...</h1>
+        <a href="#menu" class="btn-hero">Mua ngay</a>
+      </div>
+      <img src="images/coffee-cup.png" alt="Coffee Cup" class="hero-image" />
+    </section>
+
+    <!-- Video Section -->
+    <section class="video-section">
+      <div class="video-wrapper">
+   <iframe width="560" height="315" src="https://www.youtube-nocookie.com/embed/0jIeCAOkgcQ?si=gevjSpkEE-XVZLw3&amp;start=8" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+    
+      </div>
+      <div class="video-content">
+        <h2> Cherry có ship – Uống gì hôm nay? 🍒</h2>
+        <p>
+
+Cherry Milk Tea mang đến trải nghiệm đặt hàng thông minh với hệ thống ví điện tử, tích điểm thưởng và quản lý đơn hàng real-time. Chỉ cần vài thao tác, ly trà sữa yêu thích sẽ được giao tận tay bạn nhanh chóng và tiện lợi.
+        </p>
+      </div>
+    </section>
+
+    <!-- Products Section -->
+    <section class="products-section" id="menu">
+      <h2>Hôm nay có gì?</h2>
+
+      <div class="products-grid">
+        <!-- Product 1 -->
+        <div
+          class="product-card"
+          data-name="Cà phê cốt dừa"
+          data-price="40000"
+          data-image="images/products/ca-phe-cot-dua.jpg"
+        >
+          <img
+            src="images/products/ca-phe-cot-dua.jpg"
+            alt="Cà phê cốt dừa"
+            class="product-image"
+          />
+          <div class="product-info">
+            <div class="product-header">
+              <span class="product-name">Cà phê cốt dừa</span>
+              <span class="product-price">40.000 đ</span>
+            </div>
+            <button class="btn-order">Đặt hàng</button>
+          </div>
+        </div>
+
+        <!-- Product 2 -->
+        <div
+          class="product-card"
+          data-name="Cà phê bạc sỉu"
+          data-price="28000"
+          data-image="images/products/ca-phe-bac-siu.jpg"
+        >
+          <img
+            src="images/products/ca-phe-bac-siu.jpg"
+            alt="Cà phê bạc sỉu"
+            class="product-image"
+          />
+          <div class="product-info">
+            <div class="product-header">
+              <span class="product-name">Cà phê bạc sỉu</span>
+              <span class="product-price">28.000 đ</span>
+            </div>
+            <button class="btn-order">Đặt hàng</button>
+          </div>
+        </div>
+
+        <!-- Product 3 -->
+        <div
+          class="product-card"
+          data-name="Cà phê nâu"
+          data-price="30000"
+          data-image="images/products/ca-phe-nau.jpg"
+        >
+          <img
+            src="images/products/ca-phe-nau.jpg"
+            alt="Cà phê nâu"
+            class="product-image"
+          />
+          <div class="product-info">
+            <div class="product-header">
+              <span class="product-name">Cà phê nâu</span>
+              <span class="product-price">30.000 đ</span>
+            </div>
+            <button class="btn-order">Đặt hàng</button>
+          </div>
+        </div>
+
+        <!-- Product 4 -->
+        <div
+          class="product-card"
+          data-name="Ca cao cốt dừa"
+          data-price="40000"
+          data-image="images/products/ca-cao-cot-dua.jpg"
+        >
+          <img
+            src="images/products/ca-cao-cot-dua.jpg"
+            alt="Ca cao cốt dừa"
+            class="product-image"
+          />
+          <div class="product-info">
+            <div class="product-header">
+              <span class="product-name">Ca cao cốt dừa</span>
+              <span class="product-price">40.000 đ</span>
+            </div>
+            <button class="btn-order">Đặt hàng</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Footer -->
+    <footer
+      style="
+        background: #1a1a1a;
+        color: #fff;
+        text-align: center;
+        padding: 30px;
+      "
+    >
+      <p>&copy; 2024 Coffee Management System. All rights reserved.</p>
+    </footer>
+
+    <!-- Firebase SDK -->
+    <script src="https://www.gstatic.com/firebasejs/10.7.0/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.7.0/firebase-auth-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.7.0/firebase-firestore-compat.js"></script>
+
+    <!-- Firebase Configuration -->
+    <script src="scripts/firebase-config.js"></script>
+    <!-- Auth Script -->
+    <script src="scripts/auth.js"></script>
+
+    <script>
+      // Cập nhật UI dựa trên trạng thái đăng nhập
+      auth.onAuthStateChanged(async (user) => {
+        const loginLink = document.getElementById("login-link");
+        const userMenu = document.getElementById("user-menu");
+        const userName = document.getElementById("user-name");
+        const logoutBtn = document.getElementById("logout-btn");
+        const navOrder = document.getElementById("nav-order");
+        const navWallet = document.getElementById("nav-wallet");
+        const navAdmin = document.getElementById("nav-admin");
+
+        if (user) {
+          // Người dùng đã đăng nhập
+          loginLink.style.display = "none";
+          userMenu.style.display = "flex";
+          userName.textContent = user.displayName || user.email;
+
+          // Hiển thị menu cho user đã đăng nhập
+          navOrder.style.display = "block";
+          navWallet.style.display = "block";
+
+          // Kiểm tra nếu là admin
+          const admin = await isAdmin(user.uid);
+          if (admin) {
+            navAdmin.style.display = "block";
+          }
+
+          // Xử lý nút đăng xuất
+          logoutBtn.addEventListener("click", function (e) {
+            e.preventDefault();
+            logoutUser();
+          });
+        } else {
+          // Chưa đăng nhập
+          loginLink.style.display = "block";
+          userMenu.style.display = "none";
+          navOrder.style.display = "none";
+          navWallet.style.display = "none";
+          navAdmin.style.display = "none";
+        }
+      });
+
+      // Xử lý nút đặt hàng
+      document.querySelectorAll(".btn-order").forEach((btn) => {
+        btn.addEventListener("click", async function () {
+          const user = auth.currentUser;
+          if (!user) {
+            alert("Vui lòng đăng nhập để đặt hàng!");
+            window.location.href = "login.html";
+            return;
+          }
+
+          const card = this.closest(".product-card");
+          const productName = card.dataset.name;
+          const productPrice = parseInt(card.dataset.price);
+          const productImage = card.dataset.image;
+
+          if (
+            confirm(
+              `Bạn có muốn đặt ${productName} với giá ${productPrice.toLocaleString("vi-VN")} đ?`,
+            )
+          ) {
+            // Tạo đơn hàng
+            const items = [
+              {
+                productName: productName,
+                productImage: productImage,
+                price: productPrice,
+                quantity: 1,
+              },
+            ];
+
+            // Kiểm tra số dư ví
+            const userData = await getUserData(user.uid);
+            if (!userData || userData.wallet < productPrice) {
+              alert("Số dư ví không đủ! Vui lòng nạp thêm tiền.");
+              window.location.href = "wallet.html";
+              return;
+            }
+
+            // Trừ tiền và tạo đơn
+            try {
+              await db
+                .collection("users")
+                .doc(user.uid)
+                .update({
+                  wallet:
+                    firebase.firestore.FieldValue.increment(-productPrice),
+                });
+
+              await db.collection("transactions").add({
+                userId: user.uid,
+                type: "payment",
+                amount: productPrice,
+                description: "Thanh toán: " + productName,
+                createdAt: firebase.firestore.FieldValue.serverTimestamp(),
+              });
+
+              await db.collection("orders").add({
+                userId: user.uid,
+                items: items,
+                totalAmount: productPrice,
+                status: "pending",
+                createdAt: firebase.firestore.FieldValue.serverTimestamp(),
+                updatedAt: firebase.firestore.FieldValue.serverTimestamp(),
+              });
+
+              alert("Đặt hàng thành công!");
+            } catch (error) {
+              alert("Lỗi: " + error.message);
+            }
+          }
+        });
+      });
+    </script>
+  </body>
+</html>

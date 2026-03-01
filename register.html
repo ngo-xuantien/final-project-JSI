@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="vi">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Đăng ký - Coffee Management System</title>
+    <link rel="stylesheet" href="css/style.css" />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+    />
+  </head>
+  <body>
+    <div class="auth-page">
+      <div class="auth-container">
+        <div class="auth-header">
+          <h1>Coffee Management System</h1>
+          <h2>Đăng ký</h2>
+        </div>
+
+        <form class="auth-form" action="#" method="POST">
+          <div class="form-group">
+            <i class="fas fa-user icon"></i>
+            <input type="text" name="name" placeholder="Name" required />
+          </div>
+
+          <div class="form-group">
+            <i class="fas fa-envelope icon"></i>
+            <input type="email" name="email" placeholder="Email" required />
+          </div>
+
+          <div class="form-group">
+            <i class="fas fa-lock icon"></i>
+            <input
+              type="password"
+              name="password"
+              placeholder="Password"
+              required
+            />
+          </div>
+
+          <div class="form-group">
+            <i class="fas fa-lock icon"></i>
+            <input
+              type="password"
+              name="confirm_password"
+              placeholder="Confirm password"
+              required
+            />
+          </div>
+
+          <button type="submit" class="btn-primary">Đăng ký</button>
+        </form>
+
+        <div class="auth-footer">
+          <p>Đã có tài khoản? <a href="login.html">Đăng nhập</a></p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Firebase SDK -->
+    <script src="https://www.gstatic.com/firebasejs/10.7.0/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.7.0/firebase-auth-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.7.0/firebase-firestore-compat.js"></script>
+
+    <!-- Firebase Configuration -->
+    <script src="scripts/firebase-config.js"></script>
+    <!-- Auth Script -->
+    <script src="scripts/auth.js"></script>
+
+    <script>
+      // Xử lý form đăng ký
+      document
+        .querySelector(".auth-form")
+        .addEventListener("submit", function (e) {
+          e.preventDefault();
+          const name = document.querySelector('input[name="name"]').value;
+          const email = document.querySelector('input[name="email"]').value;
+          const password = document.querySelector(
+            'input[name="password"]',
+          ).value;
+          const confirmPassword = document.querySelector(
+            'input[name="confirm_password"]',
+          ).value;
+
+          if (password !== confirmPassword) {
+            alert("Mật khẩu xác nhận không khớp!");
+            return;
+          }
+
+          if (password.length < 6) {
+            alert("Mật khẩu phải có ít nhất 6 ký tự!");
+            return;
+          }
+
+          registerUser(email, password, name);
+        });
+    </script>
+  </body>
+</html>
